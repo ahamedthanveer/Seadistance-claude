@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea Distance Calculator</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="panel" aria-label="Voyage">
+    <h1>Sea distance</h1>
+    <div id="stops"></div>
+    <div class="row">
+      <button type="button" id="add" class="quiet">Add port</button>
+      <button type="button" id="reverse" class="quiet">Reverse</button>
+      <button type="button" id="clear" class="quiet">Clear</button>
+    </div>
+    <div class="grid">
+      <label>Speed (knots)<input id="speed" type="number" min="1" max="40" step="0.1" value="12.5"></label>
+      <label>Sea margin (%)<input id="margin" type="number" min="-50" max="100" step="0.5" value="0"></label>
+      <label>Departure<input id="depart" type="datetime-local"></label>
+      <label>Units<select id="unit"><option value="nm">Nautical miles</option><option value="km">Kilometres</option></select></label>
+    </div>
+    <details>
+      <summary>Canals and passages <span id="closed"></span></summary>
+      <div id="passages"></div>
+    </details>
+    <details>
+      <summary>Agreed distances <span id="agreed-count"></span></summary>
+      <div id="agreed"></div>
+      <div class="row">
+        <button type="button" id="agreed-save" class="quiet">Save to file</button>
+        <button type="button" id="agreed-load" class="quiet">Load from file</button>
+        <input type="file" id="agreed-file" accept=".json" hidden>
+      </div>
+    </details>
+    <div id="result" aria-live="polite"></div>
+  </section>
+  <div id="map" aria-label="Route map"></div>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="data/network.js"></script>
+<script src="data/ports.js"></script>
+<script src="data/agreed.js"></script>
+<script src="data/landmask.js"></script>
+<script src="data/land.js"></script>
+<script src="router.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

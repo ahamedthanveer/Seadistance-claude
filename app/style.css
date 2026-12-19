@@ -1,0 +1,58 @@
+:root { --ink: #14262e; --soft: #5a6d75; --line: #d5dee1; --paper: #fff; --sea: #dfeaee; --land: #f7f5ef; --accent: #b3401f; --focus: #0b6b86; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 15px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+main { display: grid; grid-template-columns: 390px 1fr; height: 100%; }
+.panel { overflow-y: auto; padding: 20px; border-right: 1px solid var(--line); }
+h1 { font-size: 21px; font-weight: 650; margin: 0 0 14px; }
+input, select, button { font: inherit; color: inherit; }
+input, select { width: 100%; padding: 8px 10px; border: 1px solid #a9b8bd; border-radius: 5px; background: #fff; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.stop { position: relative; display: grid; grid-template-columns: 1fr 34px; gap: 6px; margin-bottom: 8px; }
+.stop button { border: 0; background: none; cursor: pointer; color: var(--soft); border-radius: 5px; font-size: 18px; }
+.stop button:hover { background: #eef3f4; color: var(--ink); }
+.list { position: absolute; z-index: 1000; top: 100%; left: 0; right: 40px; margin: 2px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #a9b8bd; border-radius: 5px; box-shadow: 0 6px 18px rgb(20 38 46 / .16); max-height: 290px; overflow-y: auto; }
+.list li { padding: 6px 8px; border-radius: 4px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+.list li[aria-selected="true"], .list li:hover { background: #e6f0f3; }
+.list small, .muted { color: var(--soft); }
+.list li.none { cursor: default; background: none; }
+.row { display: flex; gap: 8px; margin: 4px 0 16px; }
+.quiet { padding: 6px 12px; border: 1px solid #a9b8bd; border-radius: 5px; background: #fff; cursor: pointer; }
+.quiet:hover { background: #eef3f4; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+label { font-size: 13px; color: var(--soft); }
+.grid input, .grid select { margin-top: 3px; font-size: 15px; color: var(--ink); }
+details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 16px; }
+summary { cursor: pointer; font-weight: 600; }
+details + details { margin-top: -17px; }
+#agreed p { margin: 8px 0; font-size: 14px; }
+.link { border: 0; background: none; padding: 2px 0; color: var(--focus); text-decoration: underline; cursor: pointer; font-size: 13px; }
+.tag { color: var(--accent); font-size: 13px; }
+.agree { display: flex; gap: 6px; margin-top: 4px; }
+.agree input { width: 110px; }
+.quiet:disabled { opacity: .5; cursor: default; }
+#closed, #agreed-count { font-weight: 400; color: var(--soft); }
+#passages { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding-top: 10px; }
+#passages label { display: flex; gap: 7px; align-items: center; color: var(--ink); font-size: 14px; }
+#passages input { width: auto; }
+.total { font-size: 34px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.times { margin: 6px 0 14px; }
+.option { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; text-align: left; padding: 9px 11px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 5px; background: #fff; cursor: pointer; }
+.option[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.option b, td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 10px; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: var(--soft); }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.warn { border: 1px solid #d9a441; background: #fdf6e6; border-radius: 5px; padding: 8px 10px; font-size: 14px; }
+#map { background: var(--sea); height: 100%; }
+.leaflet-tooltip { font: 13px "Segoe UI", system-ui, sans-serif; }
+@media (max-width: 760px) {
+  main { display: block; height: auto; }
+  .panel { border-right: 0; padding: 16px; }
+  #map { height: 60vh; }
+}
+@media print {
+  main { display: block; }
+  .row, details, .stop button, .link, #export { display: none; }
+  #map { height: 130mm; }
+}
