@@ -1,0 +1,16 @@
+Route,Signal Ocean nm,Calculated nm,Variance nm,Variance %
+Dibba > Chittagong,3039,3042,3,0.1
+Salalah > Chittagong,2903,2901,-2,-0.07
+Paradip > Ennore,554,556,2,0.36
+Karachi > Duqm,605,603,-2,-0.33
+Salalah > Pipavav,1047,1035,-12,-1.15
+Kandla > PG (Jebel Ali),934,941,7,0.75
+Kandla > PG (Fujairah),793,788,-5,-0.63
+Salalah > Ennore,2220,2222,2,0.09
+Salalah > Karaikal,2097,2105,8,0.38
+Gangavaram > New Mangalore,1347,1355,8,0.59
+Kandla > Salalah,1009,1003,-6,-0.59
+Dhamra > Paradip > Tuticorin,1263,1249,-14,-1.11
+New Mangalore > Gangavaram,1347,1355,8,0.59
+Vizag > Kandla,2103,2104,1,0.05
+Vizag > Tuna,not listed,2092,,
